@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: cheftrack
+    env: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: DB_HOST
+        fromService:
+          type: pserv
+          name: cheftrack-db
+          property: host
+      - key: DB_PORT
+        value: 5432
+      - key: DB_NAME
+        value: db_chefftrack
+      - key: DB_USER
+        value: postgres
+      - key: DB_PASSWORD
+        sync: false
+    healthCheckPath: /
+
+  - type: pserv
+    name: cheftrack-db
+    env: docker
+    plan: free
+    region: singapore
+    branch: main
+    image: postgres:14
+    disk:
+      name: postgres-data
+      mountPath: /var/lib/postgresql/data
+      sizeGB: 1
+    envVars:
+      - key: POSTGRES_DB
+        value: db_chefftrack
+      - key: POSTGRES_USER
+        value: postgres
+      - key: POSTGRES_PASSWORD
+        sync: false 

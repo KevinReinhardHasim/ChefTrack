@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChefTrack Kasir</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="../cashier/cashier.css" />
+
+    <style>
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #print-area, #print-area * {
+    visibility: visible !important;
+  }
+  #print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 58mm;
+    padding: 10px;
+    font-size: 11px;
+    font-family: monospace;
+    white-space: pre-wrap;
+    background: white;
+  }
+  #receipt {
+    width: 100%;
+  }
+  .center {
+    text-align: center;
+  }
+  .bold {
+    font-weight: bold;
+  }
+  .line {
+    border-top: 1px dashed black;
+    margin: 4px 0;
+  }
+  .right {
+    text-align: right;
+  }
+  .item-row {
+    display: flex;
+    justify-content: space-between;
+  }
+}  
+</style>
+
+
+  </head>
+  <body class="bg-light">
+    <div class="main-container">
+      <!-- Content Row (Products and Order) -->
+      <div class="content-row">
+        <div class="container-fluid pt-3">
+          <div class="row">
+            <!-- Product Section -->
+            <div class="col-lg-7 products-column">
+              <div class="card">
+                <div class="card-header bg-white p-2">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="mb-0">Menu Produk</h5>
+                    <div class="input-group" style="width: auto; max-width: 250px;">
+                      <span class="input-group-text bg-white">
+                        <i class="fas fa-search"></i>
+                      </span>
+                      <input
+                        type="text"
+                        id="search-input"
+                        class="form-control form-control-sm"
+                        placeholder="Cari produk..."
+                      />
+                    </div>
+                  </div>
+                  <div class="category-nav">
+                    <div class="btn-group btn-group-sm flex-wrap" role="group" aria-label="Filter" id="category-buttons">
+                      <button class="btn" data-category="Makanan">
+                        <i class="fas fa-utensils me-1"></i>Makanan
+                      </button>
+                      <button class="btn" data-category="Minuman">
+                        <i class="fas fa-coffee me-1"></i>Minuman
+                      </button>
+                      <button class="btn" data-category="Snack">
+                        <i class="fas fa-cookie-bite me-1"></i>Snack
+                      </button>
+                      <button class="btn" data-category="Dessert">
+                        <i class="fas fa-ice-cream me-1"></i>Dessert
+                      </button>
+                      <button class="btn active" data-category="Semua">
+                        <i class="fas fa-border-all me-1"></i>Semua
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body products-container">
+                  <div class="row g-2" id="menu-items">
+                    <!-- Produk dimuat lewat JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Summary Section -->
+            <div class="col-lg-5 order-column">
+              <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <div class="d-flex align-items-center">
+                    <i class="fas fa-receipt me-2"></i>
+                    <select id="order-dropdown" class="form-select form-select-sm" style="width: auto;">
+                      <option selected disabled>Pilih Order</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-danger btn-sm" id="clear-order">
+                    <i class="fas fa-trash me-1"></i>Hapus
+                  </button>
+                </div>
+
+                <div class="card-body p-1">
+                  <div id="order-list" class="p-1">
+                    <!-- Daftar pesanan -->
+                    <div class="text-center p-4" id="empty-cart-message">
+                      <div class="empty-cart-icon mb-4">
+                        <i class="fas fa-shopping-cart fa-4x"></i>
+                        <i class="fas fa-plus fa-lg position-relative empty-cart-plus"></i>
+                      </div>
+                      <h4 class="mb-3">Keranjang Kosong</h4>
+                      <p class="mb-3">Belum ada item dalam pesanan Anda</p>
+                      <p class="text-secondary mb-4">Pilih menu dari daftar untuk menambahkan ke pesanan</p>
+                      <div class="d-grid gap-2 col-10 mx-auto">
+                        <button class="btn btn-outline-primary py-2" id="browse-menu-btn">
+                          <i class="fas fa-utensils me-2"></i>Lihat Menu
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="summary-section p-2 bg-light rounded mb-1">
+                    <div class="d-flex justify-content-between mb-1">
+                      <span>Subtotal</span>
+                      <span id="subtotal-amount">Rp 0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                      <span>Pajak (10%)</span>
+                      <span id="tax-amount">Rp 0</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <strong>Total</strong>
+                      <span id="total-amount">Rp 0</span>
+                    </div>
+                    
+                    <!-- Cash & Change (awalnya hidden) -->
+                    <div id="payment-details" class="d-none mt-2 pt-2 border-top">
+                      <div class="d-flex justify-content-between mb-1" id="cash-row">
+                        <strong>Cash</strong>
+                        <span id="cash-amount">Rp 0</span>
+                      </div>
+                      <div class="d-flex justify-content-between" id="change-row">
+                        <strong>Kembalian</strong>
+                        <span id="change-amount">Rp 0</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-footer py-2">
+                  <!-- Numpad 4x4 -->
+                  <div class="row g-2 text-center">
+                    <!-- Row 1 -->
+                    <div class="col-3">
+                      <button class="btn btn-outline-primary w-100 numpad-btn">1</button>
+                    </div>
+                    <div class="col-3">
+                      <button class="btn btn-outline-primary w-100 numpad-btn">2</button>
+                    </div>
+                    <div class="col-3">
+                      <button class="btn btn-outline-primary w-100 numpad-btn">3</button>
+                    </div>
+                    <div class="col-3">
+                      <button class="btn btn-outline-success w-100 numpad-btn" id="cash-btn">
+                        <i class="fas fa-money-bill-wave me-1"></i>Cash
+                      </button>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="col-3">
+                      <button class="btn btn-outline-primary w-100 numpad-btn">4</button>
+                    </div>
+                    <div class="col-3">
+                      <button class="btn btn-outline-primary w-100 numpad-btn">5</button>
+                    </div>
+                    <div class="col-3">
+                      <button class="btn btn-outline-primary w-100 numpad-btn">6</button>
+                    </div>
+                    <div class="col-3">
+                      <button class="btn btn-outline-info w-100 numpad-btn" id="edc-btn">
+                        <i class="fas fa-credit-card me-1"></i>Qris
+                      </button>
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="col-3">
+                      <button class="btn btn-outline-primary w-100 numpad-btn">7</button>
+                    </div>
+                    <div class="col-3">
+                      <button class="btn btn-outline-primary w-100 numpad-btn">8</button>
+                    </div>
+                    <div class="col-3">
+                      <button class="btn btn-outline-primary w-100 numpad-btn">9</button>
+                    </div>
+                    <div class="col-3">
+                      <button class="btn btn-outline-danger w-100 numpad-btn" id="delete-btn">
+                        <i class="fas fa-backspace"></i>
+                      </button>
+                    </div>
+
+                    <!-- Row 4 -->
+                    <div class="col-3">
+                      <button class="btn btn-outline-secondary w-100 numpad-btn" id="numpad-dot">
+                        .
+                      </button>
+                    </div>
+                    <div class="col-3">
+                      <button class="btn btn-outline-primary w-100 numpad-btn">0</button>
+                    </div>
+                    <div class="col-3">
+                      <button class="btn btn-outline-primary w-100 numpad-btn">000</button>
+                    </div>
+                    <div class="col-3">
+                      <button class="btn btn-outline-warning w-100 numpad-btn" id="checkout-btn">
+                        <i class="fas fa-check me-1"></i>Bayar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Hidden print area -->
+    <div id="print-area" class="d-none">
+      <div id="receipt">
+        <!-- Diisi oleh JS -->
+      </div>
+    </div>
+
+    <!-- Quick action shortcuts for tablets -->
+    <div class="quick-actions position-fixed bottom-0 end-0 m-3 d-md-none">
+      <button class="btn btn-primary rounded-circle shadow-sm p-3" id="quick-checkout">
+        <i class="fas fa-shopping-cart"></i>
+      </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="cashier.js"></script>
+  </body>
+
+
+</html>

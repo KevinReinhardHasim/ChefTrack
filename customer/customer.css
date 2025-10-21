@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #ff9500;
+  --secondary-color: #22d3ee;
+  --danger-color: #f43f5e;
+  --warning-color: #fb923c;
+  --light-bg: #f0f9ff;
+  --card-bg: #ffffff;
+  --text-color: #334155;
+  --text-light: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #a5f3fc, #e0f2fe);
+  color: var(--text-color);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Grid layout for orders */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem;
+}
+
+/* Order card styling */
+.order-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(148, 163, 184, 0.15);
+}
+
+.order-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(148, 163, 184, 0.25);
+}
+
+.order-number {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #0f172a;
+  line-height: 1;
+}
+
+/* Status badge */
+.status {
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: all 0.3s ease;
+  min-width: 120px;
+  text-align: center;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Hijau emerald untuk "Menunggu" */
+.status.waiting {
+  background: linear-gradient(135deg, #06b6d4, #0ea5e9);
+  color: #f0fdfa;
+  box-shadow: 0 4px 10px rgba(6, 182, 212, 0.4);
+}
+
+/* Oranye menyala untuk "Memasak" */
+.status.cooking {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  color: #fff7ed;
+  box-shadow: 0 4px 10px rgba(251, 146, 60, 0.5);
+  animation: pulse 2s infinite;
+}
+
+/* Hijau neon untuk "Selesai" */
+.status.done {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #f0fdf4;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.5);
+}
+
+/* Table styling */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(148, 163, 184, 0.2);
+}
+
+th, td {
+  padding: 1rem 1.5rem;
+  text-align: center;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  font-weight: 700;
+  background-color: #f8fafc;
+  color: #334155;
+}
+
+tbody tr {
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+tbody tr:hover {
+  background-color: #f1f5f9;
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(251, 146, 60, 0.7); }
+  50% { transform: scale(1.05); opacity: 0.9; box-shadow: 0 0 0 10px rgba(251, 146, 60, 0); }
+  100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(251, 146, 60, 0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Loading animation */
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Countdown refresh indicator */
+#countdown {
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+/* Media queries for different screen sizes */
+/* Extra large TV screens */
+@media (min-width: 1920px) {
+  .grid-container {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+/* Large TV screens */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .grid-container {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* Medium TV screens */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .grid-container {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Small TV screens */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tablets */
+@media (min-width: 640px) and (max-width: 767px) {
+  .grid-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 639px) {
+  .grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .order-number {
+    font-size: 2rem;
+  }
+  
+  .status {
+    min-width: 120px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}

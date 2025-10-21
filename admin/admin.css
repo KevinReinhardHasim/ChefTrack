@@ -1,0 +1,243 @@
+body {
+  background-color: #f8f9fa;
+  font-family: 'Poppins', sans-serif;
+}
+
+h2,
+h3 {
+  color: #343a40;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar {
+  background: linear-gradient(to bottom, #4e73df, #224abe);
+  color: white;
+  min-width: 250px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  transition: all 0.3s;
+}
+
+.sidebar h5 {
+  color: white;
+  font-weight: 700;
+  padding: 1.5rem 0;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 5px;
+  margin: 5px 0;
+  padding: 10px 15px;
+  transition: all 0.2s;
+}
+
+.sidebar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.sidebar .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: 600;
+}
+
+.card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+  margin-bottom: 1.5rem;
+}
+
+.card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e3e6f0;
+  padding: 1rem 1.25rem;
+}
+
+.form-control, .form-select {
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d3e2;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #bac8f3;
+  box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+}
+
+.btn-primary {
+  background-color: #4e73df;
+  border-color: #4e73df;
+}
+
+.btn-primary:hover {
+  background-color: #2e59d9;
+  border-color: #2653d4;
+}
+
+.data-card {
+  border-left: 0.25rem solid #4e73df;
+  border-radius: 0.35rem;
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.table {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.table thead th {
+  background-color: #4e73df;
+  color: white;
+  border: none;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(78, 115, 223, 0.05);
+}
+
+.chart-container {
+  position: relative;
+  margin: auto;
+  height: 300px;
+  margin-bottom: 2rem;
+  background-color: white;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.chart-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  background-color: rgba(248, 249, 250, 0.7);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.chart-error i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.chart-error p {
+  margin-bottom: 1rem;
+  color: #5a5c69;
+}
+
+.chart-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  background-color: rgba(248, 249, 250, 0.5);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.chart-loading .spinner-border {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+}
+
+.chart-loading p {
+  color: #5a5c69;
+  font-weight: 500;
+}
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+  border-left: 4px solid;
+}
+
+.stat-card.primary {
+  border-left-color: #4e73df;
+}
+
+.stat-card.success {
+  border-left-color: #1cc88a;
+}
+
+.stat-card.warning {
+  border-left-color: #f6c23e;
+}
+
+.stat-card.danger {
+  border-left-color: #e74a3b;
+}
+
+.stat-card h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: #5a5c69;
+}
+
+.stat-card .stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #5a5c69;
+}
+
+/* Animasi untuk elemen interaktif */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.btn-add-item:hover {
+  animation: pulse 0.5s infinite;
+}
+
+.date-filter {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.date-filter .form-control {
+  max-width: 200px;
+}
+
+/* Responsivitas */
+@media (max-width: 768px) {
+  .sidebar {
+    min-width: 200px;
+  }
+  
+  .summary-stats {
+    grid-template-columns: 1fr;
+  }
+}

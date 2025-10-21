@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ChefTrack - Kitchen</title>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="kitchen.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <i class="fas fa-utensils"></i>
+        <span>ChefTrack</span>
+      </div>
+      
+      <button id="refresh-btn" class="refresh-btn">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+    </header>
+    
+    <!-- Main Content -->
+    <main>
+      <!-- Split View Container -->
+      <div class="split-view">
+        <!-- Waiting Orders Section -->
+        <section id="waiting-section" class="order-section">
+          <h2>Menunggu <span class="counter" id="waiting-count">0</span></h2>
+          <div id="waiting-orders" class="order-container"></div>
+        </section>
+        
+        <!-- Progress Orders Section -->
+        <section id="progress-section" class="order-section">
+          <h2>Memasak <span class="counter" id="progress-count">0</span></h2>
+          <div id="progress-orders" class="order-container"></div>
+        </section>
+      </div>
+    </main>
+    
+    <!-- Refresh Timer -->
+    <div class="refresh-timer">
+      <i class="fas fa-sync-alt"></i> <span id="countdown">10</span>s
+    </div>
+  </div>
+  
+  <!-- Modal -->
+  <div id="order-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Order #0000</h3>
+        <button id="close-modal" class="close-btn">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="status-buttons">
+          <button id="waiting-btn" class="status-btn waiting">
+            <i class="fas fa-clock"></i>
+            <span>Menunggu</span>
+          </button>
+          <button id="progress-btn" class="status-btn progress">
+            <i class="fas fa-fire"></i>
+            <span>Memasak</span>
+          </button>
+          <button id="done-btn" class="status-btn done">
+            <i class="fas fa-check"></i>
+            <span>Selesai</span>
+          </button>
+        </div>
+        
+        <div id="modal-items" class="item-list"></div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="kitchen.js"></script>
+</body>
+</html>

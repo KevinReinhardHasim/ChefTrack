@@ -1,0 +1,8 @@
+.git
+.gitignore
+.gitattributes
+.vscode
+docker-compose.yml
+render.yaml
+README.md
+.dockerignore 
